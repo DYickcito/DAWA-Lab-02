@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Notas de Estudiantes</title>
+    <style>
+        table { border-collapse: collapse; width: 50%; margin-top: 20px; }
+        th, td { border: 1px solid black; padding: 8px; text-align: left; }
+        /* Esta es la clase que se aplicará si la nota es > 15 */
+        .destacado { background-color: #d4edda; color: #155724; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Lista de Estudiantes y Notas</h1>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Nota</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each students}}
+            <tr {{#if isHighGrade}} class="destacado" {{/if}}>
+                <td>{{name}}</td>
+                <td>{{grade}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+
+    <br>
+    <a href="/">Volver al inicio</a>
+</body>
+</html>
